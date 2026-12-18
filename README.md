@@ -1,124 +1,75 @@
-# MahaVoice Scheme Assistant
+# Yojana Suchak — AI-Powered Government Scheme Discovery
 
-A Flutter application that uses voice interaction and Google Gemini AI to recommend the best government schemes from a dataset of 200 Maharashtra schemes.
+> Accessible scheme discovery through a multilingual, voice-enabled mobile assistant.
 
-## Features
+![Flutter](https://img.shields.io/badge/Flutter-Mobile-0277BD?style=for-the-badge) ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Data-D97706?style=for-the-badge) ![Speech AI](https://img.shields.io/badge/Speech-AI-7C3AED?style=for-the-badge)
 
-- 🎤 **Voice Interaction**: Natural voice-based conversation to collect user profile
-- 🤖 **AI-Powered Recommendations**: Uses Google Gemini API for intelligent scheme matching
-- 📊 **200+ Schemes**: Comprehensive database of Maharashtra government schemes
-- 🎯 **Smart Filtering**: Hybrid filtering (rule-based + AI) for optimal performance
-- 🔊 **Text-to-Speech**: AI voice feedback for better user experience
+[Architecture](#architecture) · [Getting started](#getting-started) · [Research scope](#research-scope) · [Status](#project-status)
 
-## Prerequisites
+## Overview
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK (>=3.0.0)
-- Google Gemini API Key ([Get it here](https://makersuite.google.com/app/apikey))
+Government scheme information can be difficult to navigate for people who face language, literacy or access barriers. Yojana Suchak explores a guided profile and scheme recommendation experience using Flutter, speech recognition, rule-based eligibility filtering and Gemini-assisted recommendations. The tracked catalog contains Maharashtra scheme data.
 
-## Setup Instructions
+| Capability | Implementation layer |
+| --- | --- |
+| Voice interaction | Speech-to-text and text-to-speech |
+| Profile and eligibility | User profile and eligibility services |
+| Scheme search | Bundled Maharashtra scheme catalog |
+| AI assistance | Gemini service |
+| Account and language support | Firebase authentication, Firestore and localization services |
 
-1. **Clone or download the project**
+## Architecture
 
-2. **Install dependencies:**
-   ```bash
-   flutter pub get
-   ```
+```mermaid
+flowchart TD
+ A[User voice or text] --> B[Flutter conversation UI]
+ B --> C[Speech to text if needed]
+ C --> D[User profile and conversation state]
+ E[(Bundled Maharashtra schemes)] --> F[Eligibility filtering]
+ D --> F
+ F --> G[Gemini assisted recommendation]
+ G --> H[Results and scheme details]
+ H --> I[Text to speech]
+ B --> J[Authentication and account services]
+ J --> K[(Firebase)]
+```
 
-3. **Add your Gemini API Key:**
-   - Open `lib/ui/home_screen.dart`
-   - Find the line: `const String geminiApiKey = 'YOUR_GEMINI_API_KEY_HERE';`
-   - Replace `YOUR_GEMINI_API_KEY_HERE` with your actual API key
+## Repository map
 
-4. **Run on Chrome:**
-   ```bash
-   flutter run -d chrome
-   ```
+| Path | Responsibility |
+| --- | --- |
+| `lib/main.dart` | Application entry |
+| `lib/models/` | Scheme, user profile and conversation state |
+| `lib/services/` | Scheme loading, eligibility, speech and AI services |
+| `lib/core/` | Auth, language, configuration and theme |
+| `assets/data/maharashtra_schemes.json` | Local scheme catalog |
+| `android/` | Android build configuration |
 
-## Building APK for Android
+## Getting started
 
-### Quick Build (Debug APK for Testing):
+**Security prerequisite:** review and remove any hardcoded credentials; revoke and rotate any previously committed or shared keys. Do not copy credentials from the repository or embed private service credentials in the Flutter app. A server-mediated AI integration is recommended before public distribution.
+
+Install a compatible Flutter SDK (Dart 3.x), Android tooling and a dedicated Firebase development project.
+
 ```bash
-flutter build apk --debug
-```
-APK location: `build/app/outputs/flutter-apk/app-debug.apk`
-
-### Build Release APK:
-```bash
-flutter build apk --release
-```
-APK location: `build/app/outputs/flutter-apk/app-release.apk`
-
-**For detailed APK build instructions including signing configuration, see:**
-- [QUICK_BUILD_APK.md](QUICK_BUILD_APK.md) - Quick reference
-- [BUILD_APK.md](BUILD_APK.md) - Complete guide with signing setup
-
-### What's Configured:
-- ✅ Android permissions (microphone, internet)
-- ✅ Minimum SDK 21 (Android 5.0+)
-- ✅ App name and icon
-- ✅ ProGuard rules for code obfuscation
-- ✅ Build configuration files
-
-## Project Structure
-
-```
-lib/
-├── main.dart                 # App entry point
-├── models/
-│   ├── scheme.dart          # Scheme data model
-│   ├── user_profile.dart    # User profile model
-│   └── conversation_state.dart  # Conversation state enum
-├── services/
-│   ├── speech_service.dart  # Speech-to-text service
-│   ├── tts_service.dart     # Text-to-speech service
-│   ├── gemini_service.dart   # Gemini API integration
-│   ├── eligibility_filter.dart  # Rule-based filtering
-│   ├── profile_extractor.dart   # Extract profile from voice
-│   └── data_service.dart     # Load schemes from JSON
-└── ui/
-    └── home_screen.dart      # Main UI screen
+git clone https://github.com/Umesh1411/YojanaSuchak.git
+cd YojanaSuchak
+flutter pub get
+flutter analyze
 ```
 
-## How It Works
+Review [Firebase setup](FIREBASE_SETUP.md) and [build guide](BUILD_APK.md). Configure test authentication, appropriate Firestore rules, microphone permissions and a secure development AI integration. After those security and configuration changes are complete, run `flutter run` on a supported device. Use the local app catalog and fictional profiles during development.
 
-1. **Greeting**: App greets the user and explains the process
-2. **Profile Collection**: Asks questions via voice:
-   - Age
-   - District (Maharashtra)
-   - Annual Income
-   - Category (student, farmer, woman, senior citizen, unemployed, general)
-3. **Filtering**: Applies rule-based filtering to reduce dataset size
-4. **AI Analysis**: Sends filtered schemes + user profile to Gemini
-5. **Recommendations**: Displays top 3 schemes with explanations
+## Research scope
 
-## Conversation Flow
+The wider Yojana Suchak research explores mobile and IVR accessibility for government scheme discovery. The present repository contains the Flutter mobile application; a live Twilio IVR or FastAPI service is not demonstrated by this checkout. Keep research-level architecture separate from source-level implementation.
 
-The app uses a state machine to guide the conversation:
-- `GREETING` → `ASK_AGE` → `ASK_DISTRICT` → `ASK_INCOME` → `ASK_CATEGORY` → `SEND_TO_GEMINI` → `RESULT`
+## Project status
 
-## Technologies Used
+- Flutter source, bundled scheme catalog and Android configuration are present.
+- Scheme eligibility is informational; users must verify official scheme requirements and application deadlines.
+- Assess recommendation correctness against curated test profiles and official scheme sources; record speech accuracy and user feedback.
+- Credential management, safe backend boundary, consent and Firebase access controls require review before distribution.
+- No new clean build, deployment or quantitative evaluation is claimed.
 
-- **Flutter**: UI framework
-- **speech_to_text**: Voice recognition
-- **flutter_tts**: Text-to-speech
-- **google_generative_ai**: Gemini API integration
-- **Local JSON**: Scheme dataset
-
-## Notes
-
-- The app requires microphone permissions for voice input
-- Chrome browser supports speech recognition
-- Ensure you have a stable internet connection for Gemini API calls
-- The app works offline for basic filtering, but requires internet for AI recommendations
-
-## Troubleshooting
-
-1. **Speech recognition not working**: Check browser permissions for microphone
-2. **Gemini API errors**: Verify your API key is correct and has quota
-3. **Schemes not loading**: Ensure `assets/data/maharashtra_schemes.json` exists
-
-## License
-
-This project is created for educational/hackathon purposes.
-
+Additional guides: [Quick start](QUICK_START.md) · [APK build](QUICK_BUILD_APK.md) · [Firebase connection](FIREBASE_CONNECTION_STEPS.md).
